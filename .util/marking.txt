@@ -5,31 +5,71 @@ plugins: requests-mock-1.12.1, platformdirs-4.14.10
 collected 91 items
 
 test_postcode_cache.py FFFFFFFFFFFFF                                     [ 14%]
-test_postcode_cli.py FFF.FFFFFFFFFFFFFFFFFFFFF.F.....                    [ 49%]
-test_postcode_functions.py ..........FFFF.....F.F....................FFF [ 98%]
+test_postcode_cli.py ................................                    [ 49%]
+test_postcode_functions.py ...................F.F....................FFF [ 98%]
 F                                                                        [100%]
 
-======================== 48 failed, 43 passed in 1.64s =========================
+======================== 19 failed, 72 passed in 8.62s =========================
 ************* Module postcode_cli
-postcode_cli.py:7:0: C0304: Final newline missing (missing-final-newline)
-postcode_cli.py:3:0: W0611: Unused ArgumentParser imported from argparse (unused-import)
+postcode_cli.py:12:0: C0301: Line too long (113/100) (line-too-long)
+postcode_cli.py:42:0: C0304: Final newline missing (missing-final-newline)
+postcode_cli.py:4:0: C0411: standard import "os" should be placed before third party import "requests" (wrong-import-order)
+postcode_cli.py:5:0: C0411: standard import "json" should be placed before third party import "requests" (wrong-import-order)
+postcode_cli.py:6:0: C0411: standard import "argparse.ArgumentParser" should be placed before third party import "requests" (wrong-import-order)
+postcode_cli.py:3:0: W0611: Unused requests imported as req (unused-import)
+postcode_cli.py:4:0: W0611: Unused import os (unused-import)
+postcode_cli.py:5:0: W0611: Unused import json (unused-import)
 ************* Module postcode_functions
-postcode_functions.py:25:53: C0303: Trailing whitespace (trailing-whitespace)
-postcode_functions.py:85:0: C0305: Trailing newlines (trailing-newlines)
-postcode_functions.py:12:4: W2301: Unnecessary ellipsis constant (unnecessary-ellipsis)
-postcode_functions.py:18:4: W2301: Unnecessary ellipsis constant (unnecessary-ellipsis)
-postcode_functions.py:15:15: W0613: Unused argument 'cache' (unused-argument)
-postcode_functions.py:27:15: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
-postcode_functions.py:37:15: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
-postcode_functions.py:40:8: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
-postcode_functions.py:56:15: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
-postcode_functions.py:59:8: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
-postcode_functions.py:77:19: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
+postcode_functions.py:24:0: C0301: Line too long (113/100) (line-too-long)
+postcode_functions.py:51:53: C0303: Trailing whitespace (trailing-whitespace)
+postcode_functions.py:13:4: W2301: Unnecessary ellipsis constant (unnecessary-ellipsis)
+postcode_functions.py:19:4: W2301: Unnecessary ellipsis constant (unnecessary-ellipsis)
+postcode_functions.py:16:15: W0613: Unused argument 'cache' (unused-argument)
+postcode_functions.py:52:4: W0621: Redefining name 'clean_postcode' from outer scope (line 28) (redefined-outer-name)
+postcode_functions.py:53:15: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
+postcode_functions.py:63:15: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
+postcode_functions.py:66:8: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
+postcode_functions.py:81:4: W0621: Redefining name 'clean_postcode' from outer scope (line 28) (redefined-outer-name)
+postcode_functions.py:82:15: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
+postcode_functions.py:85:8: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
+postcode_functions.py:102:8: W0621: Redefining name 'clean_postcode' from outer scope (line 28) (redefined-outer-name)
+postcode_functions.py:103:19: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
 postcode_functions.py:4:0: C0411: standard import "os" should be placed before third party import "requests" (wrong-import-order)
 postcode_functions.py:5:0: C0411: standard import "json" should be placed before third party import "requests" (wrong-import-order)
+postcode_functions.py:6:0: C0411: standard import "argparse.ArgumentParser" should be placed before third party import "requests" (wrong-import-order)
 postcode_functions.py:4:0: W0611: Unused import os (unused-import)
 postcode_functions.py:5:0: W0611: Unused import json (unused-import)
+postcode_functions.py:1:0: R0801: Similar lines in 2 files
+==postcode_cli:[10:36]
+==postcode_functions:[22:49]
+    parser = ArgumentParser(description="Validate/Search for postcode")
+    parser.add_argument("--mode","-m",required=True,choices=["validate","complete"] ,help="Enter desired choice")
+    parser.add_argument("postcode", type=str, help="Enter postcode")
+    return parser
+
+def clean_postcode(postcode: str) -> str:
+    """Cleans the postcode in uppercase with no whitepsace"""
+    return postcode.strip().upper()
+
+
+def validate_message(postcode: str) -> str:
+    """Returns the message saying whether the postcode is valid."""
+    postcode = clean_postcode(postcode)
+    if validate_postcode(postcode):
+        return f"{postcode} is a valid postcode."
+    return f"{postcode} is not a valid postcode."
+
+def complete_message(postcode: str) -> str:
+    """Returns up to 5 completions, one per line, or a no-matches message."""
+    postcode = clean_postcode(postcode)
+    completions = get_postcode_completions(postcode)[:5]
+    if not completions:
+        return f"No matches for {postcode}."
+    return "\n".join(completions)
+
+def validate_postcode(postcode: str) -> bool:
+    """Function to confirm postcode exist""" (duplicate-code)
 
 ------------------------------------------------------------------
-Your code has been rated at 7.07/10 (previous run: 7.07/10, +0.00)
+Your code has been rated at 7.25/10 (previous run: 7.25/10, +0.00)
 
