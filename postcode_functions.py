@@ -20,16 +20,72 @@ def save_cache(cache: dict):
 
 
 def validate_postcode(postcode: str) -> bool:
-    pass
-
+    """Function to confirm postcode exist"""
+    if not isinstance(postcode,str):
+        raise TypeError("Function expects a string.") 
+    clean_postcode = postcode.strip()
+    response = req.get(f"https://api.postcodes.io/postcodes/{clean_postcode}/validate")
+    if response.status_code == 200:
+        return True
+    return False
 
 def get_postcode_for_location(lat: float, long: float) -> str:
-    pass
+    """Returns a postcode for given position"""
+    if not isinstance(lat,(float)) or not isinstance(long,(float)):
+        raise TypeError("Function expects two floats.")
+    params = {"lon":long,"lat":lat}
+    response = req.get("https://api.postcodes.io/postcodes",params=params)
+    if response.status_code == 200:
+        result = response.json()["result"]
+        if not result:
+            return "No relevant postcode found."
+        else:
+            return result[0]["postcode"]
+    if response.status_code == 500:
+        raise req.RequestException
+    raise ValueError("Unable to access API.")
+
+
 
 
 def get_postcode_completions(postcode_start: str) -> list[str]:
-    pass
+    """Gives a list of postcodes based on when the user enters an incomplete postcode"""
+    if not isinstance(postcode_start,str):
+        raise TypeError("Function expects a string.")
+    clean_postcode = postcode_start.strip()
+    response = req.get(f"https://api.postcodes.io/postcodes/{clean_postcode}/autocomplete")
+    if response.status_code == 200:
+        result = response.json()["result"]
+        if not result:
+            return []
+        else:
+            return result
+    else:
+        raise req.RequestException("Unable to access API.")
+
 
 
 def get_postcodes_details(postcodes: list[str]) -> dict:
-    pass
+    """Gets the postcode details for a list of postcodes"""
+    if not isinstance(postcodes,list):
+        raise TypeError("Function expects a list of strings.")
+    postcode_dict = {}
+    for postcode in postcodes:
+        if not isinstance(postcode,str):
+            raise TypeError("Function expects a list of strings.")
+        clean_postcode = postcode.strip()
+        response = req.get(f"https://api.postcodes.io/postcodes/{clean_postcode}")
+        if response.status_code == 200 and response.json()["result"]:
+            postcode_dict[postcode] = response.json()["result"]
+        elif response.status_code == 500:
+            raise req.RequestException("Unable to access API.")
+        else:
+            postcode_dict[postcode] = "Error has occurred"
+    return postcode_dict
+
+
+
+
+
+
+#print(validate_postcode("e6 3dy"))
