@@ -9,31 +9,17 @@ test_postcode_cli.py ................................                    [ 49%]
 test_postcode_functions.py ...................F.F....................FFF [ 98%]
 F                                                                        [100%]
 
-======================== 15 failed, 76 passed in 5.56s =========================
-************* Module postcode_cli
-postcode_cli.py:12:0: C0301: Line too long (113/100) (line-too-long)
-postcode_cli.py:42:0: C0304: Final newline missing (missing-final-newline)
-postcode_cli.py:4:0: C0411: standard import "os" should be placed before third party import "requests" (wrong-import-order)
-postcode_cli.py:5:0: C0411: standard import "json" should be placed before third party import "requests" (wrong-import-order)
-postcode_cli.py:6:0: C0411: standard import "argparse.ArgumentParser" should be placed before third party import "requests" (wrong-import-order)
-postcode_cli.py:3:0: W0611: Unused requests imported as req (unused-import)
-postcode_cli.py:4:0: W0611: Unused import os (unused-import)
-postcode_cli.py:5:0: W0611: Unused import json (unused-import)
+======================== 15 failed, 76 passed in 6.04s =========================
 ************* Module postcode_functions
-postcode_functions.py:25:53: C0303: Trailing whitespace (trailing-whitespace)
-postcode_functions.py:14:9: W1514: Using open without explicitly specifying an encoding (unspecified-encoding)
-postcode_functions.py:19:9: W1514: Using open without explicitly specifying an encoding (unspecified-encoding)
-postcode_functions.py:30:15: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
-postcode_functions.py:43:15: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
-postcode_functions.py:46:8: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
-postcode_functions.py:62:15: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
-postcode_functions.py:65:8: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
-postcode_functions.py:83:19: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
-postcode_functions.py:4:0: C0411: standard import "os" should be placed before third party import "requests" (wrong-import-order)
-postcode_functions.py:5:0: C0411: standard import "json" should be placed before third party import "requests" (wrong-import-order)
-postcode_functions.py:6:0: C0411: standard import "argparse.ArgumentParser" should be placed before third party import "requests" (wrong-import-order)
-postcode_functions.py:6:0: W0611: Unused ArgumentParser imported from argparse (unused-import)
+postcode_functions.py:15:9: W1514: Using open without explicitly specifying an encoding (unspecified-encoding)
+postcode_functions.py:21:9: W1514: Using open without explicitly specifying an encoding (unspecified-encoding)
+postcode_functions.py:33:15: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
+postcode_functions.py:47:15: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
+postcode_functions.py:50:8: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
+postcode_functions.py:64:15: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
+postcode_functions.py:69:8: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
+postcode_functions.py:86:19: W3101: Missing timeout argument for method 'req.get' can cause your program to hang indefinitely (missing-timeout)
 
 ------------------------------------------------------------------
-Your code has been rated at 7.77/10 (previous run: 7.77/10, +0.00)
+Your code has been rated at 9.11/10 (previous run: 9.11/10, +0.00)
 
