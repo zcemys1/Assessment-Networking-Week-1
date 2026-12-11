@@ -83,9 +83,3 @@ def get_postcodes_details(postcodes: list[str]) -> dict:
             postcode_dict[postcode] = "Error has occurred"
     return postcode_dict
 
-
-
-
-
-
-#print(validate_postcode("e6 3dy"))
