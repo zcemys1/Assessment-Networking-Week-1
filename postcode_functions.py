@@ -9,51 +9,31 @@ CACHE_FILE = "./postcode_cache.json"
 
 def load_cache() -> dict:
     """Loads the cache from a file and converts it from JSON to a dictionary."""
-    # This function is used in Task 3, you can ignore it for now.
-    ...
-
+    if not os.path.exists(CACHE_FILE):
+        return {}
+    with open(CACHE_FILE,"r") as file:
+        return json.load(file)
 
 def save_cache(cache: dict):
     """Saves the cache to a file as JSON"""
-    # This function is used in Task 3, you can ignore it for now.
-    ...
-
-def create_parser() -> ArgumentParser:
-    """Creates the command-line argument parser."""
-    parser = ArgumentParser(description="Validate/Search for postcode")
-    parser.add_argument("--mode","-m",required=True,choices=["validate","complete"] ,help="Enter desired choice")
-    parser.add_argument("postcode", type=str, help="Enter postcode")
-    return parser
-
-def clean_postcode(postcode: str) -> str:
-    """Cleans the postcode in uppercase with no whitepsace"""
-    return postcode.strip().upper()
-
-
-def validate_message(postcode: str) -> str:
-    """Returns the message saying whether the postcode is valid."""
-    postcode = clean_postcode(postcode)
-    if validate_postcode(postcode):
-        return f"{postcode} is a valid postcode."
-    return f"{postcode} is not a valid postcode."
-
-def complete_message(postcode: str) -> str:
-    """Returns up to 5 completions, one per line, or a no-matches message."""
-    postcode = clean_postcode(postcode)
-    completions = get_postcode_completions(postcode)[:5]
-    if not completions:
-        return f"No matches for {postcode}."
-    return "\n".join(completions)
+    with open(CACHE_FILE, "w") as file:
+        json.dump(cache, file)
 
 def validate_postcode(postcode: str) -> bool:
     """Function to confirm postcode exist"""
     if not isinstance(postcode,str):
         raise TypeError("Function expects a string.") 
     clean_postcode = postcode.strip()
+    cache = load_cache()
+    if clean_postcode in cache:
+        return cache[clean_postcode]
     response = req.get(f"https://api.postcodes.io/postcodes/{clean_postcode}/validate")
     if response.status_code != 200:
         raise req.RequestException("Unable to access API.")
-    return response.json()["result"]
+    result = response.json()["result"]
+    cache[clean_postcode] = result
+    save_cache(cache)
+    return result
 
 def get_postcode_for_location(lat: float, long: float) -> str:
     """Returns a postcode for given position"""
