@@ -4,7 +4,6 @@ import json
 import re
 
 if __name__ == "__main__":
-
     with open("marking.txt", "r", encoding="utf-8") as f:
         data = f.read()
 
@@ -19,12 +18,18 @@ if __name__ == "__main__":
 
     total_score_percent = "?"
     if all(not isinstance(s, str) for s in [tests_passed, total_tests, pylint_score]):
-        total_score_percent = round((90 * (tests_passed / total_tests)) + pylint_score, 2)
+        total_score_percent = round(
+            (90 * (tests_passed / total_tests)) + pylint_score, 2
+        )
 
-    with open("marking.json", 'w', encoding="utf-8") as f:
-        json.dump({
-            "passing_tests": tests_passed,
-            "total_tests": total_tests,
-            "pylint_score": pylint_score,
-            "total_score_percent": total_score_percent
-        }, f, indent=4)
+    with open("marking.json", "w", encoding="utf-8") as f:
+        json.dump(
+            {
+                "passing_tests": tests_passed,
+                "total_tests": total_tests,
+                "pylint_score": pylint_score,
+                "total_score_percent": total_score_percent,
+            },
+            f,
+            indent=4,
+        )

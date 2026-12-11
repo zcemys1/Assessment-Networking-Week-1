@@ -2,10 +2,12 @@
 
 # pylint: skip-file
 
-import subprocess
-import shlex
-import pytest
 import os
+import shlex
+import subprocess
+
+import pytest
+
 from postcode_functions import CACHE_FILE
 
 
@@ -14,14 +16,8 @@ def bulk_postcodes():
     return {
         "status": 200,
         "result": [
-            {
-                "query": "SE5 2DE",
-                "result": None
-            },
-            {
-                "query": "YO31 2BS",
-                "result": None
-            },
+            {"query": "SE5 2DE", "result": None},
+            {"query": "YO31 2BS", "result": None},
             {
                 "query": "NW1 2FE",
                 "result": {
@@ -65,11 +61,11 @@ def bulk_postcodes():
                         "lsoa": "E01000945",
                         "msoa": "E02000188",
                         "lau2": "E09000007",
-                        "pfa": "E23000001"
-                    }
-                }
-            }
-        ]
+                        "pfa": "E23000001",
+                    },
+                },
+            },
+        ],
     }
 
 
@@ -85,7 +81,6 @@ def run_shell_command():
         elif command.startswith("python"):
             command = command.replace("python", 'python -W "ignore"', 1)
 
-        
         result = subprocess.run(shlex.split(command), capture_output=True)
         return result.stdout.decode("UTF-8"), result.stderr.decode("UTF-8")
 

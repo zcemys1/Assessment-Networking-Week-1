@@ -1,10 +1,11 @@
 """Encrypt or decrypt *_assessment.py files with a password-derived Fernet key."""
 
-from cryptography.fernet import Fernet
 import base64
 import hashlib
 import os
 import sys
+
+from cryptography.fernet import Fernet
 
 
 def find_files(filename: str, is_build: bool) -> list[str]:
@@ -21,10 +22,10 @@ def find_files(filename: str, is_build: bool) -> list[str]:
 def encrypt_file(filename: str, key: str) -> None:
     """Encrypt a file in place."""
     fernet = Fernet(key)
-    with open(filename, 'rb') as file:
+    with open(filename, "rb") as file:
         original = file.read()
     encrypted = fernet.encrypt(original)
-    with open(filename, 'wb') as encrypted_file:
+    with open(filename, "wb") as encrypted_file:
         encrypted_file.write(encrypted)
 
 
@@ -34,7 +35,7 @@ def decrypt_file(filename: str, key: str) -> None:
     with open(filename, "rb") as file:
         encrypted_data = file.read()
     decrypted_data = fernet.decrypt(encrypted_data)
-    with open(filename, 'wb') as file:
+    with open(filename, "wb") as file:
         file.write(decrypted_data)
 
 
@@ -46,7 +47,7 @@ def run_all_files(mode: str, password: str, is_build: bool = True) -> None:
     key = hashlib.md5(password.encode("utf-8")).hexdigest()
     key_64 = base64.urlsafe_b64encode(key.encode("utf-8"))
 
-    coach_files = find_files('_assessment.py', is_build)
+    coach_files = find_files("_assessment.py", is_build)
     for file in coach_files:
         if mode == "encrypt":
             encrypt_file(file, key_64)
@@ -54,9 +55,9 @@ def run_all_files(mode: str, password: str, is_build: bool = True) -> None:
             decrypt_file(file, key_64)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     if len(sys.argv) != 3:
-        raise ValueError('Usage: python encrypt.py <encrypt|decrypt> <password>')
+        raise ValueError("Usage: python encrypt.py <encrypt|decrypt> <password>")
     mode = sys.argv[1]
     password = sys.argv[2]
     run_all_files(mode, password, is_build=False)
